@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Airgap's icon: close monochrome match to Mudita's Offline+ slashed Earth inside Mudita's rounded-square icon frame. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Mudita rounded-square white tile + 3.33px black border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25.67,0H82.33A25.67,25.67 0 0 1 108,25.67V82.33A25.67,25.67 0 0 1 82.33,108H25.67A25.67,25.67 0 0 1 0,82.33V25.67A25.67,25.67 0 0 1 25.67,0Z" />
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M25.67,0H82.33A25.67,25.67 0 0 1 108,25.67V82.33A25.67,25.67 0 0 1 82.33,108H25.67A25.67,25.67 0 0 1 0,82.33V25.67A25.67,25.67 0 0 1 25.67,0ZM25.67,3.33A22.33,22.33 0 0 0 3.33,25.67V82.33A22.33,22.33 0 0 0 25.67,104.67H82.33A22.33,22.33 0 0 0 104.67,82.33V25.67A22.33,22.33 0 0 0 82.33,3.33Z" />
+
+    <!-- Outer Earth rim (r = 28 centered at 54,54) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="5.2"
+        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z" />
+
+    <!-- Upper-center continent (drops from top rim and curves right into the slash) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,26.5 V36.5 C50,41.2 53.5,44.5 58.2,44.5 H63.5" />
+
+    <!-- Middle-left continent (runs right from left rim and curves softly into the slash) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M26.5,55 H40 C44,55 47,56.8 49.5,58.5" />
+
+    <!-- Lower-right continent (emerges cleanly below the slash gap and curves to the right rim) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62.5,55.5 V61.5 C62.5,65.5 65.5,68 69.5,68 H78.5" />
+
+    <!-- Single-sided bottom-right white cutout creating Mudita's signature open Offline+ gap -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="8.8"
+        android:strokeLineCap="butt"
+        android:pathData="M28.8,88.8 L88.8,28.8" />
+
+    <!-- Bold Offline+ diagonal slash (bottom-left to top-right, solid on upper-left) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M23.5,84.5 L84.5,23.5" />
+</vector>
