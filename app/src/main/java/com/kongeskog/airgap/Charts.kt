@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -70,6 +71,7 @@ fun InkBarChart(
         fontWeight = FontWeight.Bold,
     )
     val shape = RoundedCornerShape(8.dp)
+    val todayLabel = stringResource(R.string.date_today)
 
     Column(
         modifier = modifier
@@ -258,7 +260,7 @@ fun InkBarChart(
                 val tickIndices = listOf(0, count / 3, (count * 2) / 3, count - 1).distinct()
                 tickIndices.forEach { idx ->
                     val isLast = idx == count - 1
-                    val text = if (isLast) "Today" else days[idx].date.format(fmt)
+                    val text = if (isLast) todayLabel else days[idx].date.format(fmt)
                     val measured = measurer.measure(text, if (isLast) todayLabelStyle else axisLabelStyle)
                     val cx = plotLeft + slotW * idx + slotW / 2f
                     val tx = when {
@@ -279,17 +281,17 @@ fun InkBarChart(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LegendItem("Goal met") {
+            LegendItem(stringResource(R.string.chart_goal_met)) {
                 Box(Modifier.size(12.dp).background(Color.Black))
             }
-            LegendItem("Partial") {
+            LegendItem(stringResource(R.string.chart_partial)) {
                 Canvas(Modifier.size(12.dp)) {
                     drawRect(Color.White)
                     drawLine(Color.Black, Offset(0f, size.height), Offset(size.width, 0f), strokeWidth = 1.5.dp.toPx())
                     drawRect(Color.Black, style = Stroke(width = 1.5.dp.toPx()))
                 }
             }
-            LegendItem("${formatGoalMinutes(dailyGoalMinutes)} goal") {
+            LegendItem(stringResource(R.string.chart_goal_legend, formatGoalMinutes(dailyGoalMinutes))) {
                 Canvas(Modifier.width(18.dp).height(12.dp)) {
                     drawLine(
                         color = Color.Black,

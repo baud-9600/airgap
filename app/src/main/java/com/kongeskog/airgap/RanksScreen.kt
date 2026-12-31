@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -68,19 +69,19 @@ fun RanksScreen(
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         TextMMD(
-                            text = "Rank ${rp.current.level} of ${AirgapRank.entries.size}",
+                            text = stringResource(R.string.rank_position, rp.current.level, AirgapRank.entries.size),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                         )
                         TextMMD(
-                            text = rp.current.title,
+                            text = stringResource(rp.current.titleRes),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         TextMMD(
-                            text = rp.current.tagline,
+                            text = stringResource(rp.current.taglineRes),
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -105,15 +106,19 @@ fun RanksScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextMMD(
-                        text = "${formatHoursCompact(stats.totalLifetimeMs)} total",
+                        text = stringResource(R.string.ranks_total, formatHoursCompact(stats.totalLifetimeMs)),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                     )
                     TextMMD(
                         text = if (rp.next != null) {
-                            "${formatHoursRemaining(rp.hoursRemaining)} to ${rp.next.title}"
+                            stringResource(
+                                R.string.ranks_to_next,
+                                formatHoursRemaining(rp.hoursRemaining),
+                                stringResource(rp.next.titleRes),
+                            )
                         } else {
-                            "Max rank reached"
+                            stringResource(R.string.ranks_max)
                         },
                         style = MaterialTheme.typography.labelMedium,
                         maxLines = 1,
@@ -132,7 +137,7 @@ fun RanksScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextMMD(
-                    text = "Milestones",
+                    text = stringResource(R.string.milestones),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -172,7 +177,7 @@ fun RanksScreen(
                     .padding(horizontal = Gutter, vertical = 14.dp),
             ) {
                 TextMMD(
-                    text = "Daily Offline Goal",
+                    text = stringResource(R.string.daily_goal_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -236,7 +241,7 @@ private fun BadgeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Check,
-                        contentDescription = "Unlocked",
+                        contentDescription = stringResource(R.string.badge_unlocked),
                         tint = Color.White,
                         modifier = Modifier.size(14.dp),
                     )
@@ -253,7 +258,7 @@ private fun BadgeCard(
 
         Column {
             TextMMD(
-                text = status.badge.title,
+                text = stringResource(status.badge.titleRes),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 lineHeight = 19.sp,
@@ -262,7 +267,7 @@ private fun BadgeCard(
             )
             Spacer(Modifier.height(2.dp))
             TextMMD(
-                text = status.badge.requirement,
+                text = stringResource(status.badge.requirementRes),
                 style = MaterialTheme.typography.labelSmall,
                 lineHeight = 16.sp,
                 maxLines = 2,

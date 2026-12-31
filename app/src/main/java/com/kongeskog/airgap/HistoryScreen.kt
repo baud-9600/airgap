@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,12 +72,12 @@ fun HistoryScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ChoiceButton(
-                text = "7 Days",
+                text = stringResource(R.string.range_7_days),
                 selected = rangeDays == 7,
                 modifier = Modifier.weight(1f),
             ) { rangeDays = 7 }
             ChoiceButton(
-                text = "30 Days",
+                text = stringResource(R.string.range_30_days),
                 selected = rangeDays == 30,
                 modifier = Modifier.weight(1f),
             ) { rangeDays = 30 }
@@ -96,17 +97,17 @@ fun HistoryScreen(
         ) {
             StatTile(
                 value = formatDuration(periodAvgMs),
-                label = "Avg / day",
+                label = stringResource(R.string.stat_avg_day),
                 modifier = Modifier.weight(1f),
             )
             StatTile(
                 value = formatDuration(periodBestMs),
-                label = "Best day",
+                label = stringResource(R.string.stat_best_day),
                 modifier = Modifier.weight(1f),
             )
             StatTile(
                 value = formatDuration(stats.longestSessionMs),
-                label = "Longest",
+                label = stringResource(R.string.stat_longest),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -123,16 +124,16 @@ fun HistoryScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TextMMD(
-                text = "Sessions",
+                text = stringResource(R.string.sessions_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.weight(1f))
             val summary = when {
-                active != null -> "Live · ${formatHeroDuration(active.durationMs(nowMs))}"
-                completedCount == 0 -> "None yet"
-                completedCount == 1 -> "1 logged"
-                else -> "$completedCount logged"
+                active != null -> stringResource(R.string.history_live, formatHeroDuration(active.durationMs(nowMs)))
+                completedCount == 0 -> stringResource(R.string.history_none_yet)
+                completedCount == 1 -> stringResource(R.string.history_one_logged)
+                else -> stringResource(R.string.history_n_logged, completedCount)
             }
             TextMMD(
                 text = summary,
@@ -143,7 +144,7 @@ fun HistoryScreen(
             Spacer(Modifier.width(4.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = "View sessions",
+                contentDescription = stringResource(R.string.history_view_sessions),
                 tint = Color.Black,
             )
         }
@@ -180,7 +181,7 @@ fun SessionsScreen(
                 ) {
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            TagChip("LIVE", filled = true)
+                            TagChip(stringResource(R.string.sessions_tag_live), filled = true)
                             Spacer(Modifier.width(8.dp))
                             TextMMD(
                                 text = formatHeroDuration(active.durationMs(nowMs)),
@@ -190,7 +191,7 @@ fun SessionsScreen(
                         }
                         Spacer(Modifier.height(4.dp))
                         TextMMD(
-                            text = formatTimeRange(active.startMs, null, stats.today, h24, zone),
+                            text = formatTimeRange(context, active.startMs, null, stats.today, h24, zone),
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -204,7 +205,7 @@ fun SessionsScreen(
         if (completedSessions.isEmpty() && active == null) {
             item("empty_history") {
                 TextMMD(
-                    text = "No offline sessions logged yet.\nSlide the Offline+ switch on the side to start your first session.",
+                    text = stringResource(R.string.sessions_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     lineHeight = 24.sp,
                     textAlign = TextAlign.Center,
@@ -232,7 +233,7 @@ fun SessionsScreen(
                     )
                     Spacer(Modifier.height(2.dp))
                     TextMMD(
-                        text = formatTimeRange(session.startMs, session.endMs, stats.today, h24, zone),
+                        text = formatTimeRange(context, session.startMs, session.endMs, stats.today, h24, zone),
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -241,7 +242,7 @@ fun SessionsScreen(
                 IconButton(onClick = { pendingDelete = session }) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete session",
+                        contentDescription = stringResource(R.string.sessions_delete_desc),
                         tint = Color.Black,
                     )
                 }
@@ -252,14 +253,14 @@ fun SessionsScreen(
 
     pendingDelete?.let { session ->
         EinkDialog(
-            title = "Delete session?",
+            title = stringResource(R.string.sessions_delete_title),
             onDismiss = { pendingDelete = null },
-            primaryLabel = "Delete",
+            primaryLabel = stringResource(R.string.action_delete),
             onPrimary = {
                 onDeleteSession(session.id)
                 pendingDelete = null
             },
-            secondaryLabel = "Cancel",
+            secondaryLabel = stringResource(R.string.action_cancel),
             onSecondary = { pendingDelete = null },
         ) {
             TextMMD(
@@ -269,7 +270,7 @@ fun SessionsScreen(
             )
             Spacer(Modifier.height(4.dp))
             TextMMD(
-                text = formatTimeRange(session.startMs, session.endMs, stats.today, h24, zone),
+                text = formatTimeRange(context, session.startMs, session.endMs, stats.today, h24, zone),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

@@ -66,8 +66,12 @@ class AirgapService : Service() {
     private fun ensureChannel() {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Offline+ Monitor", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Keeps Airgap watching the Offline+ switch in the background"
+            NotificationChannel(
+                CHANNEL_ID,
+                getString(R.string.service_channel_name),
+                NotificationManager.IMPORTANCE_LOW,
+            ).apply {
+                description = getString(R.string.service_channel_description)
                 setSound(null, null)
                 setShowBadge(false)
             },
@@ -96,9 +100,11 @@ class AirgapService : Service() {
         )
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_airgap)
-            .setContentTitle("Airgap")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(
-                if (offline) "Airgapped — logging offline session" else "Monitoring Offline+ switch",
+                getString(
+                    if (offline) R.string.service_notif_offline else R.string.service_notif_online,
+                ),
             )
             .setContentIntent(pi)
             .setOngoing(true)

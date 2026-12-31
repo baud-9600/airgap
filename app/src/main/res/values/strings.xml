@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Airgap</string>
+
+    <string name="common_back">Back</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_history">History</string>
+    <string name="tab_ranks">Ranks</string>
+    <string name="header_history">History</string>
+    <string name="header_ranks">Ranks</string>
+    <string name="header_sessions">Sessions</string>
+
+    <string name="source_hardware_switch">Offline+ Switch</string>
+    <string name="source_airplane">Airplane Mode</string>
+    <string name="source_manual">Manual</string>
+
+    <string name="rank_first_static_title">First Static</string>
+    <string name="rank_first_static_tagline">The first quiet breath</string>
+    <string name="rank_quiet_hour_title">Quiet Hour</string>
+    <string name="rank_quiet_hour_tagline">Room between signals</string>
+    <string name="rank_signal_drift_title">Signal Drift</string>
+    <string name="rank_signal_drift_tagline">Stepping out of the feed</string>
+    <string name="rank_radio_silence_title">Radio Silence</string>
+    <string name="rank_radio_silence_tagline">Comfortable off the wire</string>
+    <string name="rank_dead_air_title">Dead Air</string>
+    <string name="rank_dead_air_tagline">Stillness as a habit</string>
+    <string name="rank_faraday_title">Faraday</string>
+    <string name="rank_faraday_tagline">Shielded from the noise</string>
+    <string name="rank_off_grid_ghost_title">Off-Grid Ghost</string>
+    <string name="rank_off_grid_ghost_tagline">Unreachable by design</string>
+
+    <string name="badge_first_flip_title">First Flip</string>
+    <string name="badge_first_flip_requirement">Complete 1 offline session</string>
+    <string name="badge_one_hour_title">Deep Cut</string>
+    <string name="badge_one_hour_requirement">1h uninterrupted session</string>
+    <string name="badge_four_hours_title">Monk Mode</string>
+    <string name="badge_four_hours_requirement">4h uninterrupted session</string>
+    <string name="badge_eight_hours_title">Full Night Dark</string>
+    <string name="badge_eight_hours_requirement">8h uninterrupted session</string>
+    <string name="badge_streak_3_title">Three-Day Run</string>
+    <string name="badge_streak_3_requirement">3-day goal streak</string>
+    <string name="badge_streak_7_title">Week Unwired</string>
+    <string name="badge_streak_7_requirement">7-day goal streak</string>
+    <string name="badge_streak_30_title">Thirty Silent Days</string>
+    <string name="badge_streak_30_requirement">30-day goal streak</string>
+    <string name="badge_early_quiet_title">Dawn Quiet</string>
+    <string name="badge_early_quiet_requirement">Offline before 8:00 AM</string>
+    <string name="badge_night_owl_title">Night Sanctuary</string>
+    <string name="badge_night_owl_requirement">Offline after 9:00 PM</string>
+    <string name="badge_century_title">Century</string>
+    <string name="badge_century_requirement">100 lifetime offline hours</string>
+
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_range_now">%1$s · %2$s – now</string>
+    <string name="date_range_same_day">%1$s · %2$s – %3$s</string>
+    <string name="date_range_next_day">%1$s · %2$s – %3$s (+1d)</string>
+
+    <string name="chart_goal_met">Goal met</string>
+    <string name="chart_partial">Partial</string>
+    <string name="chart_goal_legend">%1$s goal</string>
+
+    <string name="status_airgapped">AIRGAPPED</string>
+    <string name="status_connected">CONNECTED</string>
+    <string name="today_since">Since %1$s</string>
+    <string name="today_begin_hint">Slide the Offline+ switch on the side to begin</string>
+    <string name="today_title">Today</string>
+    <string name="today_goal_met">Goal met</string>
+    <string name="today_remaining">%1$s remaining</string>
+    <string name="stat_streak">Streak</string>
+    <string name="stat_rank">Rank</string>
+    <string name="stat_lifetime">Lifetime</string>
+    <string name="today_streak_value">%1$dd</string>
+    <string name="today_rank_value">Lv %1$d</string>
+    <string name="today_last_session">Last session</string>
+
+    <string name="range_7_days">7 Days</string>
+    <string name="range_30_days">30 Days</string>
+    <string name="stat_avg_day">Avg / day</string>
+    <string name="stat_best_day">Best day</string>
+    <string name="stat_longest">Longest</string>
+    <string name="sessions_title">Sessions</string>
+    <string name="history_live">Live · %1$s</string>
+    <string name="history_none_yet">None yet</string>
+    <string name="history_one_logged">1 logged</string>
+    <string name="history_n_logged">%1$d logged</string>
+    <string name="history_view_sessions">View sessions</string>
+    <string name="sessions_tag_live">LIVE</string>
+    <string name="sessions_empty">No offline sessions logged yet.\nSlide the Offline+ switch on the side to start your first session.</string>
+    <string name="sessions_delete_desc">Delete session</string>
+    <string name="sessions_delete_title">Delete session?</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="rank_position">Rank %1$d of %2$d</string>
+    <string name="ranks_total">%1$s total</string>
+    <string name="ranks_to_next">%1$s to %2$s</string>
+    <string name="ranks_max">Max rank reached</string>
+    <string name="milestones">Milestones</string>
+    <string name="daily_goal_title">Daily Offline Goal</string>
+    <string name="badge_unlocked">Unlocked</string>
+
+    <string name="service_channel_name">Offline+ Monitor</string>
+    <string name="service_channel_description">Keeps Airgap watching the Offline+ switch in the background</string>
+    <string name="service_notif_offline">Airgapped — logging offline session</string>
+    <string name="service_notif_online">Monitoring Offline+ switch</string>
+
+    <string name="scroll_page_up">Page up</string>
+    <string name="scroll_page_down">Page down</string>
+</resources>

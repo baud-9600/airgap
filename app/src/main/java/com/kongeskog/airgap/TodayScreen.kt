@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,7 +68,7 @@ fun TodayScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TagChip(
-                    text = if (isOffline) "AIRGAPPED" else "CONNECTED",
+                    text = if (isOffline) stringResource(R.string.status_airgapped) else stringResource(R.string.status_connected),
                     filled = isOffline,
                 )
             }
@@ -88,14 +89,14 @@ fun TodayScreen(
                     )
                     Spacer(Modifier.height(4.dp))
                     TextMMD(
-                        text = "Since ${formatClockTime(active.startMs, h24, zone)}",
+                        text = stringResource(R.string.today_since, formatClockTime(context, active.startMs, h24, zone)),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                     )
                 } else {
                     TextMMD(
-                        text = "Slide the Offline+ switch on the side to begin",
+                        text = stringResource(R.string.today_begin_hint),
                         style = MaterialTheme.typography.bodyLarge,
                         lineHeight = 26.sp,
                         textAlign = TextAlign.Center,
@@ -119,7 +120,7 @@ fun TodayScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextMMD(
-                    text = "Today",
+                    text = stringResource(R.string.today_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -147,7 +148,7 @@ fun TodayScreen(
                     )
                     Spacer(Modifier.width(6.dp))
                     TextMMD(
-                        text = "Goal met",
+                        text = stringResource(R.string.today_goal_met),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -155,7 +156,7 @@ fun TodayScreen(
             } else {
                 val remaining = (stats.dailyGoalMs - stats.todayMs).coerceAtLeast(0L)
                 TextMMD(
-                    text = "${formatDuration(remaining)} remaining",
+                    text = stringResource(R.string.today_remaining, formatDuration(remaining)),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -167,18 +168,18 @@ fun TodayScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             StatTile(
-                value = "${stats.currentStreak}d",
-                label = "Streak",
+                value = stringResource(R.string.today_streak_value, stats.currentStreak),
+                label = stringResource(R.string.stat_streak),
                 modifier = Modifier.weight(1f),
             )
             StatTile(
-                value = "Lv ${stats.rankProgress.current.level}",
-                label = "Rank",
+                value = stringResource(R.string.today_rank_value, stats.rankProgress.current.level),
+                label = stringResource(R.string.stat_rank),
                 modifier = Modifier.weight(1f),
             )
             StatTile(
                 value = formatHoursCompact(stats.totalLifetimeMs),
-                label = "Lifetime",
+                label = stringResource(R.string.stat_lifetime),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -199,7 +200,7 @@ fun TodayScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextMMD(
-                        text = "Last session",
+                        text = stringResource(R.string.today_last_session),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -211,7 +212,7 @@ fun TodayScreen(
                 }
                 Spacer(Modifier.height(2.dp))
                 TextMMD(
-                    text = formatTimeRange(last.startMs, last.endMs, stats.today, h24, zone),
+                    text = formatTimeRange(context, last.startMs, last.endMs, stats.today, h24, zone),
                     style = MaterialTheme.typography.bodySmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

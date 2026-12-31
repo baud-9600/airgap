@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -107,18 +108,24 @@ fun rememberAirgapClock(activeSession: OfflineSession?): State<Long> {
 
 fun is24Hour(context: Context): Boolean = DateFormat.is24HourFormat(context)
 
-fun formatClockTime(epochMs: Long, h24: Boolean, zone: ZoneId = ZoneId.systemDefault()): String {
+fun formatClockTime(
+    context: Context,
+    epochMs: Long,
+    h24: Boolean,
+    zone: ZoneId = ZoneId.systemDefault(),
+): String {
     val t = Instant.ofEpochMilli(epochMs).atZone(zone).toLocalTime()
     return if (h24) {
         String.format(Locale.US, "%02d:%02d", t.hour, t.minute)
     } else {
         val h = if (t.hour % 12 == 0) 12 else t.hour % 12
-        val suffix = if (t.hour < 12) "AM" else "PM"
+        val suffix = context.getString(if (t.hour < 12) R.string.time_am else R.string.time_pm)
         String.format(Locale.US, "%d:%02d %s", h, t.minute, suffix)
     }
 }
 
 fun formatTimeRange(
+    context: Context,
     startMs: Long,
     endMs: Long?,
     today: LocalDate,
@@ -128,18 +135,18 @@ fun formatTimeRange(
     val startZdt = Instant.ofEpochMilli(startMs).atZone(zone)
     val startDate = startZdt.toLocalDate()
     val dateLabel = when (startDate) {
-        today -> "Today"
-        today.minusDays(1) -> "Yesterday"
+        today -> context.getString(R.string.date_today)
+        today.minusDays(1) -> context.getString(R.string.date_yesterday)
         else -> startDate.format(DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()))
     }
-    val startClock = formatClockTime(startMs, h24, zone)
-    if (endMs == null) return "$dateLabel · $startClock – now"
-    val endClock = formatClockTime(endMs, h24, zone)
+    val startClock = formatClockTime(context, startMs, h24, zone)
+    if (endMs == null) return context.getString(R.string.date_range_now, dateLabel, startClock)
+    val endClock = formatClockTime(context, endMs, h24, zone)
     val endDate = Instant.ofEpochMilli(endMs).atZone(zone).toLocalDate()
     return if (endDate != startDate) {
-        "$dateLabel · $startClock – $endClock (+1d)"
+        context.getString(R.string.date_range_next_day, dateLabel, startClock, endClock)
     } else {
-        "$dateLabel · $startClock – $endClock"
+        context.getString(R.string.date_range_same_day, dateLabel, startClock, endClock)
     }
 }
 
@@ -157,7 +164,7 @@ fun AppBar(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.common_back),
                         tint = Color.Black,
                     )
                 }

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Airgap</string>
+
+    <string name="common_back">Zurück</string>
+    <string name="tab_today">Heute</string>
+    <string name="tab_history">Verlauf</string>
+    <string name="tab_ranks">Ränge</string>
+    <string name="header_history">Verlauf</string>
+    <string name="header_ranks">Ränge</string>
+    <string name="header_sessions">Sitzungen</string>
+
+    <string name="source_hardware_switch">Offline+-Schalter</string>
+    <string name="source_airplane">Flugmodus</string>
+    <string name="source_manual">Manuell</string>
+
+    <string name="rank_first_static_title">Erste Stille</string>
+    <string name="rank_first_static_tagline">Der erste ruhige Atemzug</string>
+    <string name="rank_quiet_hour_title">Stille Stunde</string>
+    <string name="rank_quiet_hour_tagline">Raum zwischen den Signalen</string>
+    <string name="rank_signal_drift_title">Signal-Drift</string>
+    <string name="rank_signal_drift_tagline">Raus aus dem Nachrichtenstrom</string>
+    <string name="rank_radio_silence_title">Funkstille</string>
+    <string name="rank_radio_silence_tagline">Wohlfühlen abseits der Leitung</string>
+    <string name="rank_dead_air_title">Sendepause</string>
+    <string name="rank_dead_air_tagline">Stille als Gewohnheit</string>
+    <string name="rank_faraday_title">Faraday</string>
+    <string name="rank_faraday_tagline">Abgeschirmt vom Lärm</string>
+    <string name="rank_off_grid_ghost_title">Off-Grid-Geist</string>
+    <string name="rank_off_grid_ghost_tagline">Bewusst nicht erreichbar</string>
+
+    <string name="badge_first_flip_title">Erster Umschalter</string>
+    <string name="badge_first_flip_requirement">Schließe 1 Offline-Sitzung ab</string>
+    <string name="badge_one_hour_title">Tiefes Abschalten</string>
+    <string name="badge_one_hour_requirement">1 h ununterbrochene Sitzung</string>
+    <string name="badge_four_hours_title">Mönchsmodus</string>
+    <string name="badge_four_hours_requirement">4 h ununterbrochene Sitzung</string>
+    <string name="badge_eight_hours_title">Ganze Nacht dunkel</string>
+    <string name="badge_eight_hours_requirement">8 h ununterbrochene Sitzung</string>
+    <string name="badge_streak_3_title">Drei-Tage-Serie</string>
+    <string name="badge_streak_3_requirement">3 Tage Ziel erreicht</string>
+    <string name="badge_streak_7_title">Woche ohne Kabel</string>
+    <string name="badge_streak_7_requirement">7 Tage Ziel erreicht</string>
+    <string name="badge_streak_30_title">Dreißig stille Tage</string>
+    <string name="badge_streak_30_requirement">30 Tage Ziel erreicht</string>
+    <string name="badge_early_quiet_title">Morgenstille</string>
+    <string name="badge_early_quiet_requirement">Vor 8:00 Uhr offline</string>
+    <string name="badge_night_owl_title">Nachtruhe</string>
+    <string name="badge_night_owl_requirement">Nach 21:00 Uhr offline</string>
+    <string name="badge_century_title">Jahrhundert</string>
+    <string name="badge_century_requirement">100 Offline-Stunden insgesamt</string>
+
+    <string name="time_am">vorm.</string>
+    <string name="time_pm">nachm.</string>
+    <string name="date_today">Heute</string>
+    <string name="date_yesterday">Gestern</string>
+    <string name="date_range_now">%1$s · %2$s – jetzt</string>
+    <string name="date_range_same_day">%1$s · %2$s – %3$s</string>
+    <string name="date_range_next_day">%1$s · %2$s – %3$s (+1 T)</string>
+
+    <string name="chart_goal_met">Ziel erreicht</string>
+    <string name="chart_partial">Teilweise</string>
+    <string name="chart_goal_legend">%1$s Ziel</string>
+
+    <string name="status_airgapped">ABGESCHOTTET</string>
+    <string name="status_connected">VERBUNDEN</string>
+    <string name="today_since">Seit %1$s</string>
+    <string name="today_begin_hint">Schiebe den Offline+-Schalter an der Seite, um zu beginnen</string>
+    <string name="today_title">Heute</string>
+    <string name="today_goal_met">Ziel erreicht</string>
+    <string name="today_remaining">%1$s verbleibend</string>
+    <string name="stat_streak">Serie</string>
+    <string name="stat_rank">Rang</string>
+    <string name="stat_lifetime">Gesamt</string>
+    <string name="today_streak_value">%1$dd</string>
+    <string name="today_rank_value">Stufe %1$d</string>
+    <string name="today_last_session">Letzte Sitzung</string>
+
+    <string name="range_7_days">7 Tage</string>
+    <string name="range_30_days">30 Tage</string>
+    <string name="stat_avg_day">Ø / Tag</string>
+    <string name="stat_best_day">Bester Tag</string>
+    <string name="stat_longest">Längste</string>
+    <string name="sessions_title">Sitzungen</string>
+    <string name="history_live">Live · %1$s</string>
+    <string name="history_none_yet">Noch keine</string>
+    <string name="history_one_logged">1 erfasst</string>
+    <string name="history_n_logged">%1$d erfasst</string>
+    <string name="history_view_sessions">Sitzungen anzeigen</string>
+    <string name="sessions_tag_live">LIVE</string>
+    <string name="sessions_empty">Noch keine Offline-Sitzungen erfasst.\nSchiebe den Offline+-Schalter an der Seite, um deine erste Sitzung zu starten.</string>
+    <string name="sessions_delete_desc">Sitzung löschen</string>
+    <string name="sessions_delete_title">Sitzung löschen?</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="rank_position">Rang %1$d von %2$d</string>
+    <string name="ranks_total">%1$s gesamt</string>
+    <string name="ranks_to_next">%1$s bis %2$s</string>
+    <string name="ranks_max">Höchster Rang erreicht</string>
+    <string name="milestones">Meilensteine</string>
+    <string name="daily_goal_title">Tägliches Offline-Ziel</string>
+    <string name="badge_unlocked">Freigeschaltet</string>
+
+    <string name="service_channel_name">Offline+-Überwachung</string>
+    <string name="service_channel_description">Beobachtet den Offline+-Schalter im Hintergrund</string>
+    <string name="service_notif_offline">Abgeschottet — Offline-Sitzung wird erfasst</string>
+    <string name="service_notif_online">Überwacht Offline+-Schalter</string>
+
+    <string name="scroll_page_up">Seite nach oben</string>
+    <string name="scroll_page_down">Seite nach unten</string>
+</resources>

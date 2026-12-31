@@ -1,5 +1,6 @@
 package com.kongeskog.airgap
 
+import androidx.annotation.StringRes
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -10,11 +11,11 @@ const val DEFAULT_MIN_SESSION_SECONDS = 10
 enum class SessionSource(
     val wire: String,
     val shortTag: String,
-    val displayName: String,
+    @StringRes val displayNameRes: Int,
 ) {
-    HARDWARE_SWITCH("HARDWARE_SWITCH", "HW", "Offline+ Switch"),
-    AIRPLANE("AIRPLANE", "AIR", "Airplane Mode"),
-    MANUAL("MANUAL", "MAN", "Manual"),
+    HARDWARE_SWITCH("HARDWARE_SWITCH", "HW", R.string.source_hardware_switch),
+    AIRPLANE("AIRPLANE", "AIR", R.string.source_airplane),
+    MANUAL("MANUAL", "MAN", R.string.source_manual),
     ;
 
     companion object {

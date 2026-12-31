@@ -1,5 +1,6 @@
 package com.kongeskog.airgap
 
+import androidx.annotation.StringRes
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -8,17 +9,17 @@ import kotlin.math.ceil
 
 enum class AirgapRank(
     val level: Int,
-    val title: String,
+    @StringRes val titleRes: Int,
     val requiredHours: Int,
-    val tagline: String,
+    @StringRes val taglineRes: Int,
 ) {
-    FIRST_STATIC(1, "First Static", 0, "The first quiet breath"),
-    QUIET_HOUR(2, "Quiet Hour", 5, "Room between signals"),
-    SIGNAL_DRIFT(3, "Signal Drift", 15, "Stepping out of the feed"),
-    RADIO_SILENCE(4, "Radio Silence", 40, "Comfortable off the wire"),
-    DEAD_AIR(5, "Dead Air", 100, "Stillness as a habit"),
-    FARADAY(6, "Faraday", 250, "Shielded from the noise"),
-    OFF_GRID_GHOST(7, "Off-Grid Ghost", 500, "Unreachable by design"),
+    FIRST_STATIC(1, R.string.rank_first_static_title, 0, R.string.rank_first_static_tagline),
+    QUIET_HOUR(2, R.string.rank_quiet_hour_title, 5, R.string.rank_quiet_hour_tagline),
+    SIGNAL_DRIFT(3, R.string.rank_signal_drift_title, 15, R.string.rank_signal_drift_tagline),
+    RADIO_SILENCE(4, R.string.rank_radio_silence_title, 40, R.string.rank_radio_silence_tagline),
+    DEAD_AIR(5, R.string.rank_dead_air_title, 100, R.string.rank_dead_air_tagline),
+    FARADAY(6, R.string.rank_faraday_title, 250, R.string.rank_faraday_tagline),
+    OFF_GRID_GHOST(7, R.string.rank_off_grid_ghost_title, 500, R.string.rank_off_grid_ghost_tagline),
 }
 
 data class RankProgress(
@@ -30,19 +31,19 @@ data class RankProgress(
 )
 
 enum class AirgapBadge(
-    val title: String,
-    val requirement: String,
+    @StringRes val titleRes: Int,
+    @StringRes val requirementRes: Int,
 ) {
-    FIRST_FLIP("First Flip", "Complete 1 offline session"),
-    ONE_HOUR("Deep Cut", "1h uninterrupted session"),
-    FOUR_HOURS("Monk Mode", "4h uninterrupted session"),
-    EIGHT_HOURS("Full Night Dark", "8h uninterrupted session"),
-    STREAK_3("Three-Day Run", "3-day goal streak"),
-    STREAK_7("Week Unwired", "7-day goal streak"),
-    STREAK_30("Thirty Silent Days", "30-day goal streak"),
-    EARLY_QUIET("Dawn Quiet", "Offline before 8:00 AM"),
-    NIGHT_OWL("Night Sanctuary", "Offline after 9:00 PM"),
-    CENTURY("Century", "100 lifetime offline hours"),
+    FIRST_FLIP(R.string.badge_first_flip_title, R.string.badge_first_flip_requirement),
+    ONE_HOUR(R.string.badge_one_hour_title, R.string.badge_one_hour_requirement),
+    FOUR_HOURS(R.string.badge_four_hours_title, R.string.badge_four_hours_requirement),
+    EIGHT_HOURS(R.string.badge_eight_hours_title, R.string.badge_eight_hours_requirement),
+    STREAK_3(R.string.badge_streak_3_title, R.string.badge_streak_3_requirement),
+    STREAK_7(R.string.badge_streak_7_title, R.string.badge_streak_7_requirement),
+    STREAK_30(R.string.badge_streak_30_title, R.string.badge_streak_30_requirement),
+    EARLY_QUIET(R.string.badge_early_quiet_title, R.string.badge_early_quiet_requirement),
+    NIGHT_OWL(R.string.badge_night_owl_title, R.string.badge_night_owl_requirement),
+    CENTURY(R.string.badge_century_title, R.string.badge_century_requirement),
 }
 
 data class BadgeStatus(

@@ -5,7 +5,7 @@
 
     <application
         android:name=".AirgapApp"
-        android:label="Airgap"
+        android:label="@string/app_name"
         android:icon="@drawable/ic_airgap"
         android:theme="@style/EinkTheme"
         android:allowBackup="false">

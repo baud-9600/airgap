@@ -1,6 +1,7 @@
 package com.kongeskog.airgap
 
 import android.os.Bundle
+import androidx.annotation.StringRes
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -26,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.nav_bar.NavigationBarItemMMD
 import com.mudita.mmd.components.nav_bar.NavigationBarMMD
@@ -33,15 +35,15 @@ import com.mudita.mmd.components.text.TextMMD
 import java.time.ZoneId
 
 private data class AirgapTab(
-    val title: String,
-    val headerTitle: String,
+    @StringRes val titleRes: Int,
+    @StringRes val headerTitleRes: Int,
     val icon: ImageVector,
 )
 
 private val TABS = listOf(
-    AirgapTab("Today", "Airgap", Icons.Outlined.WifiOff),
-    AirgapTab("History", "History", Icons.Outlined.BarChart),
-    AirgapTab("Ranks", "Ranks", Icons.Outlined.MilitaryTech),
+    AirgapTab(R.string.tab_today, R.string.app_name, Icons.Outlined.WifiOff),
+    AirgapTab(R.string.tab_history, R.string.header_history, Icons.Outlined.BarChart),
+    AirgapTab(R.string.tab_ranks, R.string.header_ranks, Icons.Outlined.MilitaryTech),
 )
 
 class MainActivity : ComponentActivity() {
@@ -96,9 +98,9 @@ private fun AirgapAppContent() {
             .background(MaterialTheme.colorScheme.background),
     ) {
         if (showSessions) {
-            AppBar(title = "Sessions", onBack = { showSessions = false })
+            AppBar(title = stringResource(R.string.header_sessions), onBack = { showSessions = false })
         } else {
-            AppBar(TABS[selectedTab].headerTitle)
+            AppBar(stringResource(TABS[selectedTab].headerTitleRes))
         }
 
         Column(
@@ -146,7 +148,7 @@ private fun AirgapAppContent() {
                         selectedTab = index
                     },
                     icon = { Icon(tab.icon, contentDescription = null) },
-                    label = { TextMMD(tab.title, maxLines = 1) },
+                    label = { TextMMD(stringResource(tab.titleRes), maxLines = 1) },
                 )
             }
         }
